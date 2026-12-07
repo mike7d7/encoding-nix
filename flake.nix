@@ -54,21 +54,6 @@
           hash = "sha256-mxWYXujwp7tYAj9bM/ZhqbyISMjvX+AYG07otcB67pg=";
         };
       });
-      svt_4 = pkgs.svt-av1.overrideAttrs (old: {
-        version = "4.0.1";
-        src = pkgs.fetchFromGitHub {
-          owner = "nekotrix";
-          repo = "SVT-AV1-Essential";
-          rev = "50bf4a650eba2c20dcdbba9ad5c3884a7c720208";
-          hash = "sha256-85ItmD9HXQWf+QpVW5sqR5yn1vPMxhr7Oltwgx1Rlis=";
-        };
-        # src = pkgs.fetchFromGitLab {
-        #   owner = "AOMediaCodec";
-        #   repo = "SVT-AV1";
-        #   rev = "v4.0.1";
-        #   hash = "sha256-7krVkLZxgolqPTkuyKAx07BekAPacftcGZ44lQTQFZQ=";
-        # };
-      });
     in
     {
       devShells.x86_64-linux.default = pkgs.mkShell {
@@ -89,7 +74,6 @@
             av1an-unwrapped = av1an_u_5;
             vapoursynth = vs;
           })
-          svt_4
           pkgs.mkvtoolnix-cli
           # pkgs.opusTools # Temporal build failure
           # grav1synth-flake.packages.x86_64-linux.default
@@ -99,6 +83,14 @@
           echo "vapoursynth path = ${pkgs.lib.makeLibraryPath [ vs ]}"
           export VAPOURSYNTH_PLUGIN_PATH="${vs}/lib/vapoursynth"
         '';
+    svt_essential = pkgs.svt-av1.overrideAttrs {
+      version = "4.3.1-fgs_hotfix-Essential";
+      src = pkgs.fetchFromGitHub {
+        owner = "nekotrix";
+        repo = "SVT-AV1-Essential";
+        rev = "v${svt_essential.version}";
+        hash = "sha256-INiyAFBtPIcrE8uIIlYNkgc51WEUw7RrB2otlBWNhME=";
       };
     };
+        svt_essential
 }
